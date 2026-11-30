@@ -3,6 +3,7 @@ import { env } from './config/env';
 import { errorHandler, notFound } from './middleware/error-handler';
 import { requestLogger } from './middleware/request-logger';
 import { healthRouter } from './modules/health/health.routes';
+import { paymentRouter } from './modules/payment/payment.routes';
 
 export const app = express();
 
@@ -16,6 +17,7 @@ app.use((req, res, next) => {
 });
 
 app.use('/health', healthRouter);
+app.use('/payments', paymentRouter);
 
 app.use(notFound);
 app.use(errorHandler);
